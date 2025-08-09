@@ -1,0 +1,198 @@
+/*
+    -------------------------------------------
+    File: style.css
+    Description: Stylesheet for the web registration form.
+    Focuses on improving the user experience and aesthetics.
+    -------------------------------------------
+*/
+
+/* Reset some default styles for consistency */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #eef1f5; /* Light gray background */
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+/* Container for the form to center and style it */
+.form-container {
+    background: #fff;
+    padding: 3rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 600px;
+}
+
+/* Heading and paragraph styles */
+h1 {
+    font-size: 2.5rem;
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+
+p {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+/* Fieldset and Legend for grouping related inputs */
+fieldset {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+legend {
+    font-weight: bold;
+    color: #2c3e50;
+    padding: 0 1rem;
+    font-size: 1.4rem;
+}
+
+/* Styling for each form group */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    color: #555;
+}
+
+small {
+    display: block;
+    color: #888;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+/* Input, select, and textarea styling */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="password"],
+textarea,
+select {
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input[type="file"] {
+    width: 100%;
+    padding: 0.5rem 0;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #3498db; /* Highlight on focus */
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+    outline: none;
+}
+
+/* Radio and checkbox groups for better layout */
+.radio-group,
+.checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.radio-group label,
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    font-weight: normal;
+}
+
+.radio-group input,
+.checkbox-group input {
+    margin-right: 1rem;
+}
+
+/* Button styling */
+.submit-group {
+    text-align: center;
+}
+
+button[type="submit"] {
+    background-color: #3498db;
+    color: #fff;
+    padding: 1.2rem 2.5rem;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+button[type="submit"]:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+}
+
+/*
+    -- Validation and Error Styling (Client-side) --
+    This CSS will style the form inputs based on their validation state.
+*/
+
+/* Highlight invalid fields */
+input:not(:placeholder-shown):invalid,
+select:invalid,
+textarea:invalid {
+    border-color: #e74c3c;
+    box-shadow: 0 0 5px rgba(231, 76, 60, 0.5);
+}
+
+/* Highlight valid fields */
+input:valid,
+select:valid,
+textarea:valid {
+    border-color: #27ae60;
+}
+
+/* Hide valid styles on empty inputs */
+input:placeholder-shown:valid,
+select:placeholder-shown:valid,
+textarea:placeholder-shown:valid {
+    border-color: #ccc;
+    box-shadow: none;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 600px) {
+    .form-container {
+        padding: 2rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    button[type="submit"] {
+        width: 100%;
+    }
+}
